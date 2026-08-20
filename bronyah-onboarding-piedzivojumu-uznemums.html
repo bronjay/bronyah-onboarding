@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<!--
+  SETUP — two placeholders to fill in before this form works live:
+  1) Formspree: sign up free at formspree.io, create a form, replace YOUR_FORM_ID
+     in the <form action="..."> attribute below.
+  2) Imgur (for photo uploads on the free Formspree plan): sign up free at
+     api.imgur.com/oauth2/addclient, choose "Anonymous usage without user
+     authorization", replace YOUR_IMGUR_CLIENT_ID in the <script> below.
+     Photos the client selects are uploaded straight to Imgur from their
+     browser (no login needed) and the resulting links are sent to you via
+     Formspree. Until you set this, the photo fields still work as plain
+     text fields the client can paste links into manually.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bronyah. — Project Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card: #111111;
+    --card-alt: #141414;
+    --text: #fafafa;
+    --muted: #8a8a8a;
+    --muted-dark: #6e6e6e;
+    --hairline: rgba(110, 110, 110, 0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  header .logo svg { display: block; }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 6px;
+  }
+
+  .lang-toggle button {
+    background: transparent;
+    border: 1px solid var(--muted-dark);
+    color: var(--muted);
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .lang-toggle button.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .lang-toggle button:hover:not(.active) {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 96px 0 72px; }
+
+  .hero h1 {
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    font-size: clamp(38px, 6.5vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    max-width: 14em;
+  }
+
+  .hero h1 .dot { color: var(--muted-dark); }
+
+  .hero p {
+    margin-top: 28px;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .hero p strong { color: var(--text); font-weight: 500; }
+
+  .hero-meta {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+  }
+
+  .hero-meta::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: var(--muted-dark);
+  }
+
+  /* ---------- Sections ---------- */
+  .sections { padding-bottom: 24px; }
+
+  fieldset.section {
+    border: none;
+    background: var(--card);
+    margin-bottom: 20px;
+    padding: 48px 48px 56px;
+  }
+
+  fieldset.section:nth-of-type(even) { background: var(--card-alt); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .section-title-block h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .section-title-block .section-sub {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ---------- Fields ---------- */
+  .field { margin-bottom: 36px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .field .hint {
+    font-size: 13px;
+    color: var(--muted-dark);
+    margin: -4px 0 10px;
+    line-height: 1.5;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--muted-dark);
+    border-radius: 0;
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 8px 0 10px;
+    transition: border-color 0.2s ease;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 74px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-dark);
+    opacity: 0.8;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-bottom-color: var(--text);
+  }
+
+  /* ---------- File uploads ---------- */
+  input[type="file"] {
+    display: block;
+    width: 100%;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  input[type="file"]::file-selector-button {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--muted-dark);
+    border-radius: 0;
+    padding: 8px 16px;
+    margin-right: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  input[type="file"]::file-selector-button:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .upload-status {
+    font-size: 12px;
+    color: var(--muted-dark);
+    margin: -4px 0 10px;
+    min-height: 1.2em;
+  }
+
+  .upload-status.ok { color: var(--text); }
+  .upload-status.error { color: #d98a8a; }
+
+  .link-input {
+    margin-top: 2px;
+  }
+
+  /* ---------- Repeating item blocks ---------- */
+  .item-block {
+    border: 1px solid var(--hairline);
+    padding: 28px 28px 8px;
+    margin-bottom: 24px;
+  }
+
+  .item-block:last-child { margin-bottom: 0; }
+
+  .item-block .item-label {
+    font-family: "Playfair Display", serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .item-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+
+  .item-grid .field.full { grid-column: 1 / -1; }
+
+  /* ---------- Footer / actions ---------- */
+  .actions {
+    border-top: 1px solid var(--hairline);
+    padding: 64px 0 32px;
+    text-align: center;
+  }
+
+  .actions h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .actions .actions-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button.btn {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--muted-dark);
+    border-radius: 0;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  button.btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  button.btn.primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  button.btn.primary:hover {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--muted-dark);
+  }
+
+  button.btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .status-note {
+    margin-top: 24px;
+    font-size: 13px;
+    min-height: 1em;
+  }
+
+  .status-note.ok { color: var(--text); }
+  .status-note.error { color: #d98a8a; }
+
+  .send-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted-dark);
+  }
+
+  .send-note a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .send-note a:hover { color: var(--text); border-bottom-color: var(--text); }
+
+  footer.page-footer {
+    border-top: 1px solid var(--hairline);
+    margin-top: 48px;
+    padding: 28px 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .hero { padding: 64px 0 48px; }
+
+    fieldset.section { padding: 32px 24px 40px; }
+
+    .section-head {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-num { font-size: 44px; }
+
+    .item-grid { grid-template-columns: 1fr; }
+
+    .btn-row { flex-direction: column; align-items: stretch; }
+
+    header { flex-wrap: wrap; gap: 16px; }
+
+    footer.page-footer {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-label="bronyah.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="12.2 -145.0 857.2 187.0" style="height: 28px; width: auto;"><path fill="#fafafa" d="M52-95.80Q63.40-108 81.60-108L81.60-108Q103-108 114.60-94.10Q126.20-80.20 126.20-53L126.20-53Q126.20-25.60 114.60-11.60Q103 2.40 81.60 2.40L81.60 2.40Q59.60 2.40 48-15L48-15L44.60 0L12.20 0L12.20-145L52-145L52-95.80ZM69.20-78.60Q60.40-78.60 56-72.30Q51.60-66 51.60-56L51.60-56L51.60-49.40Q51.60-39.40 56-33.20Q60.40-27 69.20-27L69.20-27Q86.40-27 86.40-47.40L86.40-47.40L86.40-58Q86.40-78.60 69.20-78.60L69.20-78.60ZM200.60-108.20Q205.20-108.20 208.80-107.10Q212.40-106 212.40-105.80L212.40-105.80L212.40-72.40L199.60-72.40Q187.20-72.40 181.70-66Q176.20-59.60 176.20-47L176.20-47L176.20 0L136.40 0L136.40-105.60L169-105.60L171.60-89.60Q175.20-98.80 183-103.50Q190.80-108.20 200.60-108.20L200.60-108.20ZM274-108Q301.80-108 317.70-93.90Q333.60-79.80 333.60-52.80L333.60-52.80Q333.60-25.80 317.70-11.70Q301.80 2.40 274 2.40L274 2.40Q246.20 2.40 230.40-11.60Q214.60-25.60 214.60-52.80L214.60-52.80Q214.60-80 230.40-94Q246.20-108 274-108L274-108ZM274-81Q254.40-81 254.40-58.40L254.40-58.40L254.40-47Q254.40-24.60 274-24.60L274-24.60Q293.80-24.60 293.80-47L293.80-47L293.80-58.40Q293.80-81 274-81L274-81ZM416.60-108Q435-108 444.20-97.80Q453.40-87.60 453.40-68.40L453.40-68.40L453.40 0L413.60 0L413.60-63.60Q413.60-70.40 410.10-74.50Q406.60-78.60 400.20-78.60L400.20-78.60Q392.80-78.60 388.20-73.80Q383.60-69 383.60-62L383.60-62L383.60 0L343.80 0L343.80-105.60L376.40-105.60L379-89.60Q385.20-98 395.30-103Q405.40-108 416.60-108L416.60-108ZM540.80-3.20Q532.60 19 520.70 30.50Q508.80 42 487.40 42L487.40 42Q474.40 42 464.40 38.40L464.40 38.40L464.40 14.60L480.40 14.60Q495.40 14.60 498.20 0L498.20 0L456.20-105.60L499.00-105.60L519.20-35.40L520.60-35.40L539.20-105.60L578.40-105.60L540.80-3.20ZM630.20-108Q654.40-108 669.60-99.90Q684.80-91.80 684.80-73.60L684.80-73.60L684.80-32.40Q684.80-29 686.40-26.80Q688.00-24.60 691.20-24.60L691.20-24.60L698.40-24.60L698.40-1.60Q697.80-1.20 695.30-0.30Q692.80 0.60 688.20 1.50Q683.60 2.40 677.60 2.40L677.60 2.40Q666.00 2.40 658.50-1.10Q651.00-4.60 648.20-10.80L648.20-10.80Q640.60-4.80 631.20-1.20Q621.80 2.40 609.20 2.40L609.20 2.40Q572.00 2.40 572.00-27.20L572.00-27.20Q572.00-42.60 580.30-50.70Q588.60-58.80 604.20-61.80Q619.80-64.80 645.00-64.80L645.00-64.80L645.00-70Q645.00-76.20 640.70-79.40Q636.40-82.60 629.60-82.60L629.60-82.60Q623.40-82.60 618.90-80.40Q614.40-78.20 614.40-73.40L614.40-73.40L614.40-72.60L575.20-72.60Q575.00-73.60 575.00-75.40L575.00-75.40Q575.00-90.40 589.30-99.20Q603.60-108 630.20-108L630.20-108ZM645.00-46Q628.00-46 619.90-42.30Q611.80-38.60 611.80-32.40L611.80-32.40Q611.80-22.40 625.40-22.40L625.40-22.40Q633.20-22.40 639.10-26.60Q645.00-30.80 645.00-37L645.00-37L645.00-46ZM742.20-94.60Q748.60-101 757.20-104.50Q765.80-108 775.20-108L775.20-108Q793.60-108 802.80-97.80Q812.00-87.60 812.00-68.40L812.00-68.40L812.00 0L772.20 0L772.20-63.60Q772.20-70.40 768.70-74.50Q765.20-78.60 758.80-78.60L758.80-78.60Q751.40-78.60 746.80-73.80Q742.20-69 742.20-62L742.20-62L742.20 0L702.40 0L702.40-145L742.20-145L742.20-94.60Z"></path><path fill="#6e6e6e" d="M869.40 0L827.00 0L827.00-39.80L869.40-39.80L869.40 0Z"></path></svg>
+    </div>
+    <div class="header-right">
+      <div class="header-label" data-en="Project Onboarding &middot; 2026" data-lv="Projekta onboarding &middot; 2026">Project Onboarding &middot; 2026</div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="lv">LV</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1><span data-en="Tell me about your adventure business" data-lv="Pastāsti par savu piedzīvojumu biznesu">Tell me about your adventure business</span><span class="dot">.</span></h1>
+    <p data-en-html='These answers are the foundation of your new site &mdash; I&rsquo;ll use them to write the copy, structure the pages, and shape the design. <strong>The more specific you are, the sharper the result.</strong> Fill in what you can; skip anything that doesn&rsquo;t apply.' data-lv-html='Šīs atbildes ir pamats tavai jaunajai mājaslapai — no tām es rakstīšu tekstus, strukturēšu lapas un veidošu dizainu. <strong>Jo konkrētāk atbildēsi, jo precīzāka sanāks lapa.</strong> Aizpildi, cik vari; ja kāds jautājums neattiecas, atstāj to tukšu.'>These answers are the foundation of your new site — I&rsquo;ll use them to write the copy, structure the pages, and shape the design. <strong>The more specific you are, the sharper the result.</strong> Fill in what you can; skip anything that doesn&rsquo;t apply.</p>
+    <div class="hero-meta" data-en="10 sections &middot; about 25 minutes" data-lv="10 sadaļas &middot; aptuveni 25 minūtes">10 sections · about 25 minutes</div>
+  </section>
+
+  <form id="onboarding-form" class="sections" autocomplete="off" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+    <input type="hidden" name="_subject" id="formspree-subject" value="bronyah onboarding submission">
+    <input type="hidden" name="_replyto" id="formspree-replyto">
+    <textarea name="Full submission (formatted)" id="formspree-summary" style="display:none" aria-hidden="true"></textarea>
+
+    <!-- 01 -->
+    <fieldset class="section" data-num="01" data-title-en="About the business" data-title-lv="Par uzņēmumu">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">01</div>
+        <div class="section-title-block">
+          <h2 data-en="About the business" data-lv="Par uzņēmumu">About the business</h2>
+          <div class="section-sub" data-en="Who you are and where you're coming from." data-lv="Kas tu esi un no kurienes nāc.">Who you are and where you're coming from.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-01-1" data-en="Business name" data-lv="Uzņēmuma nosaukums">Business name</label>
+        <input type="text" id="f-01-1" name="01 - Business name" placeholder="How the business should appear on the site" data-placeholder-en="How the business should appear on the site" data-placeholder-lv="Kā uzņēmums jāraksta mājaslapā">
+      </div>
+      <div class="field">
+        <label for="f-01-2" data-en="Founded / years of experience" data-lv="Dibināšanas gads un pieredze">Founded / years of experience</label>
+        <input type="text" id="f-01-2" name="01 - Founded / years of experience" placeholder="E.g., running since 2019, 15 years on the water" data-placeholder-en="E.g., running since 2019, 15 years on the water" data-placeholder-lv="Piem., darbojamies kopš 2019. gada, uz ūdens esam jau 15 gadus">
+      </div>
+      <div class="field">
+        <label for="f-01-3" data-en="The short origin story" data-lv="Īsais pamatstāsts">The short origin story</label>
+        <p class="hint" data-en="Why did you start this business? This often becomes the core of the About section." data-lv="Kāpēc tu sāki šo biznesu? Šis stāsts bieži kļūst par &quot;Par mums&quot; sadaļas kodolu.">Why did you start this business? This often becomes the core of the About section.</p>
+        <textarea id="f-01-3" name="01 - The short origin story" rows="4" placeholder="E.g., your first SUP board, first tour, why this river or lake..." data-placeholder-en="E.g., your first SUP board, first tour, why this river or lake..." data-placeholder-lv="Piem., pirmais SUP dēlis, pirmā tūre, kāpēc tieši šī upe vai ezers..."></textarea>
+      </div>
+      <div class="field">
+        <label for="f-01-4" data-en="Contact person &amp; title" data-lv="Kontaktpersona un amats">Contact person &amp; title</label>
+        <input type="text" id="f-01-4" name="01 - Contact person & title" placeholder="Name and role, as it should appear on the site (e.g., founder & head guide)" data-placeholder-en="Name and role, as it should appear on the site (e.g., founder & head guide)" data-placeholder-lv="Vārds un loma, kā tam jāparādās mājaslapā (piem., dibinātājs un galvenais gids)">
+      </div>
+      <div class="field">
+        <label for="f-01-5" data-en="Existing website" data-lv="Esošā mājaslapa">Existing website</label>
+        <input type="text" id="f-01-5" name="01 - Existing website" placeholder="URL if you have one — or note that this will be the first" data-placeholder-en="URL if you have one — or note that this will be the first" data-placeholder-lv="Adrese, ja ir — vai ieraksti, ka šī būs pirmā">
+      </div>
+    </fieldset>
+
+    <!-- 02 -->
+    <fieldset class="section" data-num="02" data-title-en="Services" data-title-lv="Pakalpojumi">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">02</div>
+        <div class="section-title-block">
+          <h2 data-en="Services" data-lv="Pakalpojumi">Services</h2>
+          <div class="section-sub" data-en="What clients see, in pricing and booking." data-lv="Tas, ko klients redzēs, cenu sadaļā un rezervēšanā.">What clients see, in pricing and booking.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-02-1" data-en="Full list of services" data-lv="Pilns pakalpojumu saraksts">Full list of services</label>
+        <p class="hint" data-en="List everything: SUP board rentals, SUP tours, guided adventure activities, boat rides, group events, etc. You'll break each of these down in detail in the next two sections." data-lv="Uzskaiti visu: SUP dēļu noma, SUP tūres, gida vadītas piedzīvojumu aktivitātes, laivu braucieni, grupu pasākumi u.c. Katru no tiem sīkāk aprakstīsi nākamajās divās sadaļās.">List everything: SUP board rentals, SUP tours, guided adventure activities, boat rides, group events, etc. You'll break each of these down in detail in the next two sections.</p>
+        <textarea id="f-02-1" name="02 - Full list of services" rows="5" placeholder="One service per line" data-placeholder-en="One service per line" data-placeholder-lv="Katru pakalpojumu jaunā rindā"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-02-2" data-en="Prices &amp; duration" data-lv="Cenas un ilgums">Prices &amp; duration</label>
+        <p class="hint" data-en="For each service — price and how long it runs (e.g., SUP rental €15/hr, sunset tour €35, ~2.5 hrs)." data-lv="Katram pakalpojumam — cena un cik ilgi tas notiek (piem., SUP noma 15 €/h, saulrieta tūre 35 €, ~2,5 h).">For each service — price and how long it runs (e.g., SUP rental €15/hr, sunset tour €35, ~2.5 hrs).</p>
+        <textarea id="f-02-2" name="02 - Prices & duration" rows="5" placeholder="Service — price — duration" data-placeholder-en="Service — price — duration" data-placeholder-lv="Pakalpojums — cena — ilgums"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-02-3" data-en="Maximum group size" data-lv="Maksimālais grupas lielums">Maximum group size</label>
+        <input type="text" id="f-02-3" name="02 - Maximum group size" placeholder="E.g., up to 10 people on a SUP tour, up to 6 on the boat" data-placeholder-en="E.g., up to 10 people on a SUP tour, up to 6 on the boat" data-placeholder-lv="Piem., SUP tūrē līdz 10 cilvēkiem, laivā līdz 6">
+      </div>
+      <div class="field">
+        <label for="f-02-4" data-en="Required experience or skills" data-lv="Nepieciešamā pieredze un prasmes">Required experience or skills</label>
+        <textarea id="f-02-4" name="02 - Required experience or skills" rows="3" placeholder="E.g., must know how to swim; SUP tours suit beginners; no experience needed for boat rides..." data-placeholder-en="E.g., must know how to swim; SUP tours suit beginners; no experience needed for boat rides..." data-placeholder-lv="Piem., jāprot peldēt; SUP tūres der iesācējiem; laivu braucienam pieredze nav vajadzīga..."></textarea>
+      </div>
+    </fieldset>
+
+    <!-- 03 -->
+    <fieldset class="section" data-num="03" data-title-en="Equipment inventory" data-title-lv="Ekipējuma saraksts">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">03</div>
+        <div class="section-title-block">
+          <h2 data-en="Equipment inventory" data-lv="Ekipējuma saraksts">Equipment inventory</h2>
+          <div class="section-sub" data-en="One entry per type of boat, board, or gear — with a real photo if you have one." data-lv="Pa vienam ierakstam katram laivu, dēļu vai ekipējuma veidam — ar reālu foto, ja tāds ir.">One entry per type of boat, board, or gear — with a real photo if you have one.</div>
+        </div>
+      </div>
+      <p class="hint" data-en="Fill in one block per distinct type you offer — e.g. kayak, canoe, SUP board, lake raft, motorboat. Leave unused blocks empty. For each, a real photo is best; if you don't have one, describe it precisely (brand/model, size, capacity, color, material) so I can find an accurate matching photo instead of guessing." data-lv="Aizpildi pa blokam katram atšķirīgajam veidam, ko piedāvā — piem., kajaks, kanoe, SUP dēlis, ezerplosts, motorlaiva. Neizmantotos blokus atstāj tukšus. Vislabāk der reāls foto; ja tāda nav, apraksti precīzi (zīmols/modelis, izmērs, ietilpība, krāsa, materiāls), lai varu atrast precīzi atbilstošu foto, nevis minēt.">Fill in one block per distinct type you offer — e.g. kayak, canoe, SUP board, lake raft, motorboat. Leave unused blocks empty. For each, a real photo is best; if you don't have one, describe it precisely (brand/model, size, capacity, color, material) so I can find an accurate matching photo instead of guessing.</p>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Item 1" data-lv="1. ieraksts">Item 1</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-03-1a" data-en="Type / name" data-lv="Veids / nosaukums">Type / name</label>
+            <input type="text" id="f-03-1a" name="03 - Item 1 - Type / name" placeholder="E.g., Kayak (2-seat)" data-placeholder-en="E.g., Kayak (2-seat)" data-placeholder-lv="Piem., Kajaks (2 vietīgs)">
+          </div>
+          <div class="field">
+            <label for="f-03-1b" data-en="Specs" data-lv="Raksturojums">Specs</label>
+            <input type="text" id="f-03-1b" name="03 - Item 1 - Specs" placeholder="Size, capacity, color, brand/model" data-placeholder-en="Size, capacity, color, brand/model" data-placeholder-lv="Izmērs, ietilpība, krāsa, zīmols/modelis">
+          </div>
+          <div class="field full">
+            <label for="f-03-1-file" data-en="Photo" data-lv="Foto">Photo</label>
+            <input type="file" id="f-03-1-file" class="photo-input" data-target="f-03-1-link" accept="image/*" multiple>
+            <div class="upload-status" id="f-03-1-status"></div>
+            <input type="text" id="f-03-1-link" name="03 - Item 1 - Photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Item 2" data-lv="2. ieraksts">Item 2</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-03-2a" data-en="Type / name" data-lv="Veids / nosaukums">Type / name</label>
+            <input type="text" id="f-03-2a" name="03 - Item 2 - Type / name" placeholder="E.g., SUP board" data-placeholder-en="E.g., SUP board" data-placeholder-lv="Piem., SUP dēlis">
+          </div>
+          <div class="field">
+            <label for="f-03-2b" data-en="Specs" data-lv="Raksturojums">Specs</label>
+            <input type="text" id="f-03-2b" name="03 - Item 2 - Specs" placeholder="Size, capacity, color, brand/model" data-placeholder-en="Size, capacity, color, brand/model" data-placeholder-lv="Izmērs, ietilpība, krāsa, zīmols/modelis">
+          </div>
+          <div class="field full">
+            <label for="f-03-2-file" data-en="Photo" data-lv="Foto">Photo</label>
+            <input type="file" id="f-03-2-file" class="photo-input" data-target="f-03-2-link" accept="image/*" multiple>
+            <div class="upload-status" id="f-03-2-status"></div>
+            <input type="text" id="f-03-2-link" name="03 - Item 2 - Photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Item 3" data-lv="3. ieraksts">Item 3</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-03-3a" data-en="Type / name" data-lv="Veids / nosaukums">Type / name</label>
+            <input type="text" id="f-03-3a" name="03 - Item 3 - Type / name" placeholder="E.g., Lake raft" data-placeholder-en="E.g., Lake raft" data-placeholder-lv="Piem., Ezerplosts">
+          </div>
+          <div class="field">
+            <label for="f-03-3b" data-en="Specs" data-lv="Raksturojums">Specs</label>
+            <input type="text" id="f-03-3b" name="03 - Item 3 - Specs" placeholder="Size, capacity, color, brand/model" data-placeholder-en="Size, capacity, color, brand/model" data-placeholder-lv="Izmērs, ietilpība, krāsa, zīmols/modelis">
+          </div>
+          <div class="field full">
+            <label for="f-03-3-file" data-en="Photo" data-lv="Foto">Photo</label>
+            <input type="file" id="f-03-3-file" class="photo-input" data-target="f-03-3-link" accept="image/*" multiple>
+            <div class="upload-status" id="f-03-3-status"></div>
+            <input type="text" id="f-03-3-link" name="03 - Item 3 - Photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Item 4" data-lv="4. ieraksts">Item 4</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-03-4a" data-en="Type / name" data-lv="Veids / nosaukums">Type / name</label>
+            <input type="text" id="f-03-4a" name="03 - Item 4 - Type / name" placeholder="E.g., Motorboat" data-placeholder-en="E.g., Motorboat" data-placeholder-lv="Piem., Motorlaiva">
+          </div>
+          <div class="field">
+            <label for="f-03-4b" data-en="Specs" data-lv="Raksturojums">Specs</label>
+            <input type="text" id="f-03-4b" name="03 - Item 4 - Specs" placeholder="Size, capacity, color, brand/model" data-placeholder-en="Size, capacity, color, brand/model" data-placeholder-lv="Izmērs, ietilpība, krāsa, zīmols/modelis">
+          </div>
+          <div class="field full">
+            <label for="f-03-4-file" data-en="Photo" data-lv="Foto">Photo</label>
+            <input type="file" id="f-03-4-file" class="photo-input" data-target="f-03-4-link" accept="image/*" multiple>
+            <div class="upload-status" id="f-03-4-status"></div>
+            <input type="text" id="f-03-4-link" name="03 - Item 4 - Photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Item 5" data-lv="5. ieraksts">Item 5</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-03-5a" data-en="Type / name" data-lv="Veids / nosaukums">Type / name</label>
+            <input type="text" id="f-03-5a" name="03 - Item 5 - Type / name" placeholder="Another type, if any" data-placeholder-en="Another type, if any" data-placeholder-lv="Vēl kāds veids, ja ir">
+          </div>
+          <div class="field">
+            <label for="f-03-5b" data-en="Specs" data-lv="Raksturojums">Specs</label>
+            <input type="text" id="f-03-5b" name="03 - Item 5 - Specs" placeholder="Size, capacity, color, brand/model" data-placeholder-en="Size, capacity, color, brand/model" data-placeholder-lv="Izmērs, ietilpība, krāsa, zīmols/modelis">
+          </div>
+          <div class="field full">
+            <label for="f-03-5-file" data-en="Photo" data-lv="Foto">Photo</label>
+            <input type="file" id="f-03-5-file" class="photo-input" data-target="f-03-5-link" accept="image/*" multiple>
+            <div class="upload-status" id="f-03-5-status"></div>
+            <input type="text" id="f-03-5-link" name="03 - Item 5 - Photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Item 6" data-lv="6. ieraksts">Item 6</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-03-6a" data-en="Type / name" data-lv="Veids / nosaukums">Type / name</label>
+            <input type="text" id="f-03-6a" name="03 - Item 6 - Type / name" placeholder="Another type, if any" data-placeholder-en="Another type, if any" data-placeholder-lv="Vēl kāds veids, ja ir">
+          </div>
+          <div class="field">
+            <label for="f-03-6b" data-en="Specs" data-lv="Raksturojums">Specs</label>
+            <input type="text" id="f-03-6b" name="03 - Item 6 - Specs" placeholder="Size, capacity, color, brand/model" data-placeholder-en="Size, capacity, color, brand/model" data-placeholder-lv="Izmērs, ietilpība, krāsa, zīmols/modelis">
+          </div>
+          <div class="field full">
+            <label for="f-03-6-file" data-en="Photo" data-lv="Foto">Photo</label>
+            <input type="file" id="f-03-6-file" class="photo-input" data-target="f-03-6-link" accept="image/*" multiple>
+            <div class="upload-status" id="f-03-6-status"></div>
+            <input type="text" id="f-03-6-link" name="03 - Item 6 - Photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 04 -->
+    <fieldset class="section" data-num="04" data-title-en="Routes &amp; locations" data-title-lv="Maršruti un norises vietas">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">04</div>
+        <div class="section-title-block">
+          <h2 data-en="Routes &amp; locations" data-lv="Maršruti un norises vietas">Routes &amp; locations</h2>
+          <div class="section-sub" data-en="Each named route or route group, the way clients will pick between them." data-lv="Katrs nosauktais maršruts vai maršrutu grupa, tā, kā klienti izvēlēsies starp tiem.">Each named route or route group, the way clients will pick between them.</div>
+        </div>
+      </div>
+      <p class="hint" data-en="If you run set routes (e.g. a river route with 1/2/3-day options, or a lake loop), list each one separately — name, start/finish, distance, price. This becomes its own part of the site and, if you ever want online booking, the exact list a dropdown would offer." data-lv="Ja ir noteikti maršruti (piem., upes maršruts ar 1/2/3 dienu variantiem vai ezera aplis), uzskaiti katru atsevišķi — nosaukums, starts/finišs, garums, cena. Tas kļūs par savu mājaslapas daļu un, ja kādreiz gribēsi tiešsaistes rezervēšanu, tieši to sarakstu, ko piedāvātu izvēlne.">If you run set routes (e.g. a river route with 1/2/3-day options, or a lake loop), list each one separately — name, start/finish, distance, price. This becomes its own part of the site and, if you ever want online booking, the exact list a dropdown would offer.</p>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Route 1" data-lv="1. maršruts">Route 1</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-04-1a" data-en="Route name" data-lv="Maršruta nosaukums">Route name</label>
+            <input type="text" id="f-04-1a" name="04 - Route 1 - Name" placeholder="E.g., Coastal channel loop (8 km)" data-placeholder-en="E.g., Coastal channel loop (8 km)" data-placeholder-lv="Piem., Piekrastes kanāla aplis (8 km)">
+          </div>
+          <div class="field">
+            <label for="f-04-1b" data-en="Distance &amp; duration" data-lv="Attālums un ilgums">Distance &amp; duration</label>
+            <input type="text" id="f-04-1b" name="04 - Route 1 - Distance & duration" placeholder="E.g., 8 km, ~2.5 hrs" data-placeholder-en="E.g., 8 km, ~2.5 hrs" data-placeholder-lv="Piem., 8 km, ~2,5 h">
+          </div>
+          <div class="field">
+            <label for="f-04-1c" data-en="Start point" data-lv="Starta punkts">Start point</label>
+            <input type="text" id="f-04-1c" name="04 - Route 1 - Start point" placeholder="Exact starting location" data-placeholder-en="Exact starting location" data-placeholder-lv="Precīza starta vieta">
+          </div>
+          <div class="field">
+            <label for="f-04-1d" data-en="Finish point" data-lv="Finiša punkts">Finish point</label>
+            <input type="text" id="f-04-1d" name="04 - Route 1 - Finish point" placeholder="Exact finishing location" data-placeholder-en="Exact finishing location" data-placeholder-lv="Precīza finiša vieta">
+          </div>
+          <div class="field full">
+            <label for="f-04-1e" data-en="Price &amp; short description" data-lv="Cena un īss apraksts">Price &amp; short description</label>
+            <textarea id="f-04-1e" name="04 - Route 1 - Price & description" rows="2" placeholder="Price per boat/person, and what makes this route worth mentioning" data-placeholder-en="Price per boat/person, and what makes this route worth mentioning" data-placeholder-lv="Cena par laivu/personu un kas šo maršrutu padara pieminēšanas vērtu"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Route 2" data-lv="2. maršruts">Route 2</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-04-2a" data-en="Route name" data-lv="Maršruta nosaukums">Route name</label>
+            <input type="text" id="f-04-2a" name="04 - Route 2 - Name" placeholder="E.g., River route (1/2/3-day options)" data-placeholder-en="E.g., River route (1/2/3-day options)" data-placeholder-lv="Piem., Upes maršruts (1/2/3 dienu varianti)">
+          </div>
+          <div class="field">
+            <label for="f-04-2b" data-en="Distance &amp; duration" data-lv="Attālums un ilgums">Distance &amp; duration</label>
+            <input type="text" id="f-04-2b" name="04 - Route 2 - Distance & duration" placeholder="E.g., 14 / 28 / 40 km" data-placeholder-en="E.g., 14 / 28 / 40 km" data-placeholder-lv="Piem., 14 / 28 / 40 km">
+          </div>
+          <div class="field">
+            <label for="f-04-2c" data-en="Start point" data-lv="Starta punkts">Start point</label>
+            <input type="text" id="f-04-2c" name="04 - Route 2 - Start point" placeholder="Exact starting location" data-placeholder-en="Exact starting location" data-placeholder-lv="Precīza starta vieta">
+          </div>
+          <div class="field">
+            <label for="f-04-2d" data-en="Finish point" data-lv="Finiša punkts">Finish point</label>
+            <input type="text" id="f-04-2d" name="04 - Route 2 - Finish point" placeholder="Exact finishing location" data-placeholder-en="Exact finishing location" data-placeholder-lv="Precīza finiša vieta">
+          </div>
+          <div class="field full">
+            <label for="f-04-2e" data-en="Price &amp; short description" data-lv="Cena un īss apraksts">Price &amp; short description</label>
+            <textarea id="f-04-2e" name="04 - Route 2 - Price & description" rows="2" placeholder="Price per boat/person, and what makes this route worth mentioning" data-placeholder-en="Price per boat/person, and what makes this route worth mentioning" data-placeholder-lv="Cena par laivu/personu un kas šo maršrutu padara pieminēšanas vērtu"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Route 3" data-lv="3. maršruts">Route 3</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-04-3a" data-en="Route name" data-lv="Maršruta nosaukums">Route name</label>
+            <input type="text" id="f-04-3a" name="04 - Route 3 - Name" placeholder="Another route, if any" data-placeholder-en="Another route, if any" data-placeholder-lv="Vēl kāds maršruts, ja ir">
+          </div>
+          <div class="field">
+            <label for="f-04-3b" data-en="Distance &amp; duration" data-lv="Attālums un ilgums">Distance &amp; duration</label>
+            <input type="text" id="f-04-3b" name="04 - Route 3 - Distance & duration" placeholder="" >
+          </div>
+          <div class="field">
+            <label for="f-04-3c" data-en="Start point" data-lv="Starta punkts">Start point</label>
+            <input type="text" id="f-04-3c" name="04 - Route 3 - Start point" placeholder="">
+          </div>
+          <div class="field">
+            <label for="f-04-3d" data-en="Finish point" data-lv="Finiša punkts">Finish point</label>
+            <input type="text" id="f-04-3d" name="04 - Route 3 - Finish point" placeholder="">
+          </div>
+          <div class="field full">
+            <label for="f-04-3e" data-en="Price &amp; short description" data-lv="Cena un īss apraksts">Price &amp; short description</label>
+            <textarea id="f-04-3e" name="04 - Route 3 - Price & description" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-block">
+        <div class="item-label" data-en="Route 4" data-lv="4. maršruts">Route 4</div>
+        <div class="item-grid">
+          <div class="field">
+            <label for="f-04-4a" data-en="Route name" data-lv="Maršruta nosaukums">Route name</label>
+            <input type="text" id="f-04-4a" name="04 - Route 4 - Name" placeholder="Another route, if any" data-placeholder-en="Another route, if any" data-placeholder-lv="Vēl kāds maršruts, ja ir">
+          </div>
+          <div class="field">
+            <label for="f-04-4b" data-en="Distance &amp; duration" data-lv="Attālums un ilgums">Distance &amp; duration</label>
+            <input type="text" id="f-04-4b" name="04 - Route 4 - Distance & duration">
+          </div>
+          <div class="field">
+            <label for="f-04-4c" data-en="Start point" data-lv="Starta punkts">Start point</label>
+            <input type="text" id="f-04-4c" name="04 - Route 4 - Start point">
+          </div>
+          <div class="field">
+            <label for="f-04-4d" data-en="Finish point" data-lv="Finiša punkts">Finish point</label>
+            <input type="text" id="f-04-4d" name="04 - Route 4 - Finish point">
+          </div>
+          <div class="field full">
+            <label for="f-04-4e" data-en="Price &amp; short description" data-lv="Cena un īss apraksts">Price &amp; short description</label>
+            <textarea id="f-04-4e" name="04 - Route 4 - Price & description" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-04-photos" data-en="Route / location photos" data-lv="Maršrutu / vietu foto">Route / location photos</label>
+        <p class="hint" data-en="Scenery shots for each route help a lot — upload what you have. In the field below, note which photo goes with which route (e.g. 'photo 1–2: coastal channel, photo 3: river route')." data-lv="Ainavu foto katram maršrutam ļoti palīdz — augšupielādē, kas ir. Zemāk esošajā laukā piebilsti, kurš foto pieder kuram maršrutam (piem., '1.–2. foto: piekrastes kanāls, 3. foto: upes maršruts').">Scenery shots for each route help a lot — upload what you have. In the field below, note which photo goes with which route (e.g. 'photo 1–2: coastal channel, photo 3: river route').</p>
+        <input type="file" id="f-04-photos-file" class="photo-input" data-target="f-04-photos-link" accept="image/*" multiple>
+        <div class="upload-status" id="f-04-photos-status"></div>
+        <input type="text" id="f-04-photos-link" name="04 - Route/location photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+        <textarea id="f-04-photos-caption" name="04 - Route/location photo captions" rows="2" style="margin-top:10px" placeholder="Which photo shows which route/location" data-placeholder-en="Which photo shows which route/location" data-placeholder-lv="Kurš foto rāda kuru maršrutu/vietu"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- 05 -->
+    <fieldset class="section" data-num="05" data-title-en="Location &amp; logistics" data-title-lv="Norises vieta un loģistika">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">05</div>
+        <div class="section-title-block">
+          <h2 data-en="Location &amp; logistics" data-lv="Norises vieta un loģistika">Location &amp; logistics</h2>
+          <div class="section-sub" data-en="The practical info clients look for first." data-lv="Praktiskā informācija, ko klienti meklē visbiežāk.">The practical info clients look for first.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-05-1" data-en="Main base / meeting point" data-lv="Galvenā bāze / tikšanās punkts">Main base / meeting point</label>
+        <p class="hint" data-en="If your routes already have different start points (previous section), this is just your main office or base, if different." data-lv="Ja maršrutiem jau ir dažādi starta punkti (iepriekšējā sadaļa), šis ir vienkārši tavs galvenais birojs vai bāze, ja tā atšķiras.">If your routes already have different start points (previous section), this is just your main office or base, if different.</p>
+        <input type="text" id="f-05-1" name="05 - Main base / meeting point" placeholder="Address or description" data-placeholder-en="Address or description" data-placeholder-lv="Adrese vai apraksts">
+      </div>
+      <div class="field">
+        <label for="f-05-2" data-en="Parking" data-lv="Autostāvvieta">Parking</label>
+        <input type="text" id="f-05-2" name="05 - Parking" placeholder="Is parking available at the starting point? Free or paid?" data-placeholder-en="Is parking available at the starting point? Free or paid?" data-placeholder-lv="Vai starta punktā var novietot auto? Bezmaksas vai maksas?">
+      </div>
+      <div class="field">
+        <label for="f-05-3" data-en="How booking currently works" data-lv="Kā šobrīd notiek rezervēšana">How booking currently works</label>
+        <input type="text" id="f-05-3" name="05 - How booking currently works" placeholder="Phone, WhatsApp, Instagram, online, walk-in..." data-placeholder-en="Phone, WhatsApp, Instagram, online, walk-in..." data-placeholder-lv="Telefons, WhatsApp, Instagram, tiešsaistē, klātienē...">
+      </div>
+      <div class="field">
+        <label for="f-05-4" data-en="Advance booking required?" data-lv="Vai jārezervē iepriekš">Advance booking required?</label>
+        <input type="text" id="f-05-4" name="05 - Advance booking required?" placeholder="E.g., tours need 2 days' notice, rentals are walk-in" data-placeholder-en="E.g., tours need 2 days' notice, rentals are walk-in" data-placeholder-lv="Piem., tūrēm jāpiesakās 2 dienas iepriekš, nomai var ierasties uz vietas">
+      </div>
+      <div class="field">
+        <label for="f-05-5" data-en="Cancellation &amp; weather policy" data-lv="Atcelšanas un laikapstākļu politika">Cancellation &amp; weather policy</label>
+        <p class="hint" data-en="What happens if it rains, it's too windy, or a client cancels last minute? This reduces confusion and phone calls once it's on the site." data-lv="Kas notiek, ja līst, ir pārāk vējains vai klients atceļ pēdējā brīdī? Šis mājaslapā mazina neskaidrību un zvanus.">What happens if it rains, it's too windy, or a client cancels last minute? This reduces confusion and phone calls once it's on the site.</p>
+        <textarea id="f-05-5" name="05 - Cancellation & weather policy" rows="4" placeholder="E.g., we reschedule for free in strong wind; full refund with 24h notice..." data-placeholder-en="E.g., we reschedule for free in strong wind; full refund with 24h notice..." data-placeholder-lv="Piem., stiprā vējā tūri pārceļam bez maksas; atceļot 24 h iepriekš — pilna atmaksa..."></textarea>
+      </div>
+    </fieldset>
+
+    <!-- 06 -->
+    <fieldset class="section" data-num="06" data-title-en="Audience &amp; positioning" data-title-lv="Mērķauditorija un pozicionēšana">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">06</div>
+        <div class="section-title-block">
+          <h2 data-en="Audience &amp; positioning" data-lv="Mērķauditorija un pozicionēšana">Audience &amp; positioning</h2>
+          <div class="section-sub" data-en="Who we're writing for, and why choose you." data-lv="Kam mēs rakstām un kāpēc izvēlēties tieši tevi.">Who we're writing for, and why choose you.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-06-1" data-en="Ideal customer" data-lv="Ideālais klients">Ideal customer</label>
+        <textarea id="f-06-1" name="06 - Ideal customer" rows="3" placeholder="Tourists, locals, families with kids, groups of friends, corporate events... who's the main one?" data-placeholder-en="Tourists, locals, families with kids, groups of friends, corporate events... who's the main one?" data-placeholder-lv="Tūristi, vietējie, ģimenes ar bērniem, draugu grupas, korporatīvie pasākumi... Kurš ir galvenais?"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-06-2" data-en="What sets you apart — top 3" data-lv="Kas tevi atšķir no konkurentiem — top 3">What sets you apart — top 3</label>
+        <textarea id="f-06-2" name="06 - What sets you apart" rows="4" placeholder="E.g., the only sunset tours in the area; new equipment; small groups and a personal approach..." data-placeholder-en="E.g., the only sunset tours in the area; new equipment; small groups and a personal approach..." data-placeholder-lv="Piem., vienīgie ar saulrieta tūrēm šajā apkaimē; jauns ekipējums; mazas grupas un personīga pieeja..."></textarea>
+      </div>
+      <div class="field">
+        <label for="f-06-3" data-en="Competitor or inspiration sites" data-lv="Konkurentu vai iedvesmas mājaslapas">Competitor or inspiration sites</label>
+        <p class="hint" data-en="Paste links and a quick note on what you like or don't." data-lv="Ielīmē adreses un īsi piebilsti, kas tajās patīk vai nepatīk.">Paste links and a quick note on what you like or don't.</p>
+        <textarea id="f-06-3" name="06 - Competitor or inspiration sites" rows="3" placeholder="URL — what you like / don't like" data-placeholder-en="URL — what you like / don't like" data-placeholder-lv="Adrese — kas patīk / kas nepatīk"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- 07 -->
+    <fieldset class="section" data-num="07" data-title-en="Visual identity" data-title-lv="Vizuālā identitāte">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">07</div>
+        <div class="section-title-block">
+          <h2 data-en="Visual identity" data-lv="Vizuālā identitāte">Visual identity</h2>
+          <div class="section-sub" data-en="How the site should look and sound." data-lv="Kā lapai jāizskatās un jāskan.">How the site should look and sound.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-07-1" data-en="Brand colors" data-lv="Zīmola krāsas">Brand colors</label>
+        <input type="text" id="f-07-1" name="07 - Brand colors" placeholder="Colors or hex codes if known — otherwise leave blank" data-placeholder-en="Colors or hex codes if known — otherwise leave blank" data-placeholder-lv="Krāsas vai hex kodi, ja zināmi — citādi atstāj tukšu">
+      </div>
+      <div class="field">
+        <label for="f-07-logo" data-en="Logo" data-lv="Logo">Logo</label>
+        <p class="hint" data-en="Upload your logo file if you have one (PNG, JPG, or SVG)." data-lv="Augšupielādē logo failu, ja tāds ir (PNG, JPG vai SVG).">Upload your logo file if you have one (PNG, JPG, or SVG).</p>
+        <input type="file" id="f-07-logo-file" class="photo-input" data-target="f-07-logo-link" accept="image/*,.svg" multiple>
+        <div class="upload-status" id="f-07-logo-status"></div>
+        <input type="text" id="f-07-logo-link" name="07 - Logo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+      </div>
+      <div class="field">
+        <label for="f-07-photos" data-en="General brand photos" data-lv="Vispārīgi zīmola foto">General brand photos</label>
+        <p class="hint" data-en="Any other good shots — happy clients, action shots, the team, your base. (Video doesn't upload here — paste a YouTube/Drive link in the caption field instead.)" data-lv="Jebkuri citi labi kadri — priecīgi klienti, darbības foto, komanda, jūsu bāze. (Video šeit neaugšupielādē — ielīmē YouTube/Drive saiti komentāra laukā.)">Any other good shots — happy clients, action shots, the team, your base. (Video doesn't upload here — paste a YouTube/Drive link in the caption field instead.)</p>
+        <input type="file" id="f-07-photos-file" class="photo-input" data-target="f-07-photos-link" accept="image/*" multiple>
+        <div class="upload-status" id="f-07-photos-status"></div>
+        <input type="text" id="f-07-photos-link" name="07 - General brand photo link(s)" class="link-input" placeholder="Links appear here after upload — or paste your own" data-placeholder-en="Links appear here after upload — or paste your own" data-placeholder-lv="Saites parādīsies pēc augšupielādes — vai ielīmē savu">
+        <textarea id="f-07-photos-caption" name="07 - General brand photo notes / video links" rows="2" style="margin-top:10px" placeholder="Notes on the photos, or video links" data-placeholder-en="Notes on the photos, or video links" data-placeholder-lv="Piezīmes par foto vai video saites"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-07-2" data-en="Tone of voice" data-lv="Vēlamais tonis">Tone of voice</label>
+        <input type="text" id="f-07-2" name="07 - Tone of voice" placeholder="Bold and adventurous / calm and nature-focused / family-friendly — or a mix?" data-placeholder-en="Bold and adventurous / calm and nature-focused / family-friendly — or a mix?" data-placeholder-lv="Drosmīgs un piedzīvojumu pilns / mierīgs un dabas / ģimenei draudzīgs — vai kombinācija?">
+      </div>
+    </fieldset>
+
+    <!-- 08 -->
+    <fieldset class="section" data-num="08" data-title-en="Trust" data-title-lv="Uzticamība">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">08</div>
+        <div class="section-title-block">
+          <h2 data-en="Trust" data-lv="Uzticamība">Trust</h2>
+          <div class="section-sub" data-en="What convinces a client it's safe with you." data-lv="Kas pārliecina klientu, ka pie tevis ir droši.">What convinces a client it's safe with you.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-08-1" data-en="Certifications, licenses, insurance" data-lv="Sertifikāti, licences, apdrošināšana">Certifications, licenses, insurance</label>
+        <p class="hint" data-en="E.g., guide certification, first aid training, participant insurance, safety briefing before every tour, life vests for everyone." data-lv="Piem., gida sertifikāts, pirmās palīdzības apmācība, dalībnieku apdrošināšana, drošības instruktāža pirms katras tūres, glābšanas vestes visiem.">E.g., guide certification, first aid training, participant insurance, safety briefing before every tour, life vests for everyone.</p>
+        <textarea id="f-08-1" name="08 - Certifications, licenses, insurance" rows="4" placeholder="Everything that should appear on the site" data-placeholder-en="Everything that should appear on the site" data-placeholder-lv="Viss, kam jāparādās mājaslapā"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-08-2" data-en="Reviews &amp; ratings" data-lv="Atsauksmes un vērtējumi">Reviews &amp; ratings</label>
+        <input type="text" id="f-08-2" name="08 - Reviews & ratings" placeholder="Google, Facebook, TripAdvisor — links or rating (e.g., 4.9 from 120 reviews)" data-placeholder-en="Google, Facebook, TripAdvisor — links or rating (e.g., 4.9 from 120 reviews)" data-placeholder-lv="Google, Facebook, TripAdvisor — saites vai vērtējums (piem., 4,9 no 120 atsauksmēm)">
+      </div>
+      <div class="field">
+        <label for="f-08-3" data-en="Social media accounts" data-lv="Sociālo tīklu konti">Social media accounts</label>
+        <input type="text" id="f-08-3" name="08 - Social media accounts" placeholder="Instagram, Facebook, TikTok, YouTube..." data-placeholder-en="Instagram, Facebook, TikTok, YouTube..." data-placeholder-lv="Instagram, Facebook, TikTok, YouTube...">
+      </div>
+      <div class="field">
+        <label for="f-08-4" data-en="Partnerships &amp; press" data-lv="Sadarbības un mediji">Partnerships &amp; press</label>
+        <input type="text" id="f-08-4" name="08 - Partnerships & press" placeholder="Notable partnerships, press mentions, tourism portals..." data-placeholder-en="Notable partnerships, press mentions, tourism portals..." data-placeholder-lv="Ievērojamas sadarbības, pieminēšana medijos, tūrisma portāli...">
+      </div>
+    </fieldset>
+
+    <!-- 09 -->
+    <fieldset class="section" data-num="09" data-title-en="Contact info" data-title-lv="Kontaktinformācija">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">09</div>
+        <div class="section-title-block">
+          <h2 data-en="Contact info" data-lv="Kontaktinformācija">Contact info</h2>
+          <div class="section-sub" data-en="What appears in the site's contact section." data-lv="Kas parādīsies mājaslapas kontaktu sadaļā.">What appears in the site's contact section.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-09-1" data-en="Phone" data-lv="Tālrunis">Phone</label>
+        <input type="tel" id="f-09-1" name="09 - Phone" placeholder="+371 ...">
+      </div>
+      <div class="field">
+        <label for="f-09-2" data-en="Email" data-lv="E-pasts">Email</label>
+        <input type="email" id="f-09-2" name="09 - Email" placeholder="info@...">
+      </div>
+      <div class="field">
+        <label for="f-09-3" data-en="Physical address" data-lv="Fiziskā adrese">Physical address</label>
+        <input type="text" id="f-09-3" name="09 - Physical address" placeholder="If applicable — base location, office, or rental point" data-placeholder-en="If applicable — base location, office, or rental point" data-placeholder-lv="Ja attiecas — bāzes vieta, birojs vai nomas punkts">
+      </div>
+      <div class="field">
+        <label for="f-09-4" data-en="Social media links" data-lv="Sociālo tīklu saites">Social media links</label>
+        <textarea id="f-09-4" name="09 - Social media links" rows="2" placeholder="Full URLs, one per line" data-placeholder-en="Full URLs, one per line" data-placeholder-lv="Pilnas adreses, katru jaunā rindā"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- 10 -->
+    <fieldset class="section" data-num="10" data-title-en="Project timeline" data-title-lv="Projekta gaita">
+      <div class="section-head">
+        <div class="section-num" aria-hidden="true">10</div>
+        <div class="section-title-block">
+          <h2 data-en="Project timeline" data-lv="Projekta gaita">Project timeline</h2>
+          <div class="section-sub" data-en="Deadlines, plans, and everything else." data-lv="Termiņi, plāns un viss pārējais.">Deadlines, plans, and everything else.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-10-1" data-en="Preferred launch date" data-lv="Vēlamais palaišanas termiņš">Preferred launch date</label>
+        <p class="hint" data-en="Any seasonal pressure — e.g., does the site need to be ready before the season opens?" data-lv="Vai ir sezonāls spiediens — piemēram, lapai jābūt gatavai līdz sezonas sākumam?">Any seasonal pressure — e.g., does the site need to be ready before the season opens?</p>
+        <input type="text" id="f-10-1" name="10 - Preferred launch date" placeholder="E.g., by early May, when we open for the season" data-placeholder-en="E.g., by early May, when we open for the season" data-placeholder-lv="Piem., līdz maija sākumam, kad atklājam sezonu">
+      </div>
+      <div class="field">
+        <label for="f-10-2" data-en="Anything else" data-lv="Citi komentāri">Anything else</label>
+        <textarea id="f-10-2" name="10 - Anything else" rows="4" placeholder="Anything else I should know — ideas, concerns, questions" data-placeholder-en="Anything else I should know — ideas, concerns, questions" data-placeholder-lv="Viss, kas vēl būtu jāzina — idejas, bažas, jautājumi"></textarea>
+      </div>
+    </fieldset>
+
+  </form>
+
+  <section class="actions">
+    <h3 data-en="Ready?" data-lv="Gatavs?">Ready?</h3>
+    <p class="actions-sub" data-en="Download your answers as a file or copy them — then send them to me. That's all I need to get started." data-lv="Lejupielādē atbildes kā failu vai nokopē tās — un atsūti man. Ar to pietiek, lai es sāktu darbu.">Download your answers as a file or copy them — then send them to me. That's all I need to get started.</p>
+    <div class="btn-row">
+      <button type="submit" form="onboarding-form" class="btn primary" id="btn-submit" data-en="Submit answers" data-lv="Iesniegt atbildes">Submit answers</button>
+      <button type="button" class="btn" id="btn-download" data-en="Download answers" data-lv="Lejupielādēt atbildes">Download answers</button>
+      <button type="button" class="btn" id="btn-copy" data-en="Copy answers" data-lv="Kopēt atbildes">Copy answers</button>
+    </div>
+    <p class="status-note" id="status-note" role="status" aria-live="polite"></p>
+    <p class="send-note" data-en-html='Submitting uploads any photos and sends everything straight to my inbox. You can also download the file or copy the text and email it to <a href="mailto:prenclavsalekss@gmail.com">prenclavsalekss@gmail.com</a> instead.' data-lv-html='Iesniedzot, foto tiek augšupielādēti un viss nonāk tieši manā e-pastā. Vari arī lejupielādēt failu vai nokopēt tekstu un nosūtīt to uz <a href="mailto:prenclavsalekss@gmail.com">prenclavsalekss@gmail.com</a>.'>Submitting uploads any photos and sends everything straight to my inbox. You can also download the file or copy the text and email it to <a href="mailto:prenclavsalekss@gmail.com">prenclavsalekss@gmail.com</a> instead.</p>
+  </section>
+
+  <footer class="page-footer">
+    <span data-en="bronyah &middot; websites for Latvian businesses" data-lv="bronyah &middot; mājaslapas Latvijas uzņēmumiem">bronyah · websites for Latvian businesses</span>
+    <span data-en="Onboarding &middot; adventure &amp; watersports business" data-lv="Onboarding &middot; piedzīvojumu un ūdenssporta uzņēmums">Onboarding · adventure &amp; watersports business</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Config ----
+  var IMGUR_CLIENT_ID = "YOUR_IMGUR_CLIENT_ID";
+  var IMGUR_CONFIGURED = IMGUR_CLIENT_ID.indexOf("YOUR_") !== 0;
+
+  var currentLang = "en";
+
+  var UI = {
+    en: {
+      bannerTitle: "BRONYAH — PROJECT ONBOARDING",
+      bannerSub: "Adventure & watersports business",
+      completedLabel: "Completed",
+      dateLocale: "en-GB",
+      noAnswers: "No answers yet",
+      downloaded: "Downloaded",
+      copied: "Copied",
+      copyFailed: "Couldn't copy",
+      docTitle: "bronyah. — Project Onboarding",
+      sending: "Sending…",
+      uploading: "Uploading photos…",
+      sent: "Sent",
+      sentNote: "Thanks — your answers were sent. I'll be in touch soon.",
+      sendFailed: "Couldn't send",
+      sendFailedNote: "Couldn't send automatically. Please download or copy your answers and email them instead.",
+      setupNote: "This form isn't connected to an inbox yet — download or copy your answers and email them instead.",
+      uploadOk: "Uploaded",
+      uploadFailed: "Couldn't upload — paste a link instead",
+      uploadNotConfigured: "Direct upload isn't set up yet — paste a link instead"
+    },
+    lv: {
+      bannerTitle: "BRONYAH — PROJEKTA ONBOARDING",
+      bannerSub: "Piedzīvojumu un ūdenssporta uzņēmums",
+      completedLabel: "Aizpildīts",
+      dateLocale: "lv-LV",
+      noAnswers: "Vēl nav atbilžu",
+      downloaded: "Lejupielādēts",
+      copied: "Nokopēts",
+      copyFailed: "Neizdevās nokopēt",
+      docTitle: "bronyah. — Projekta onboarding",
+      sending: "Sūta…",
+      uploading: "Augšupielādē foto…",
+      sent: "Nosūtīts",
+      sentNote: "Paldies — atbildes ir nosūtītas. Sazināšos drīzumā.",
+      sendFailed: "Neizdevās nosūtīt",
+      sendFailedNote: "Neizdevās nosūtīt automātiski. Lūdzu, lejupielādē vai nokopē atbildes un nosūti tās pats.",
+      setupNote: "Šī forma vēl nav pieslēgta e-pastam — lejupielādē vai nokopē atbildes un nosūti tās pats.",
+      uploadOk: "Augšupielādēts",
+      uploadFailed: "Neizdevās augšupielādēt — ielīmē saiti pats",
+      uploadNotConfigured: "Tiešā augšupielāde vēl nav iestatīta — ielīmē saiti pats"
+    }
+  };
+
+  var FORMSPREE_CONFIGURED = document.getElementById("onboarding-form").getAttribute("action").indexOf("YOUR_FORM_ID") === -1;
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.title = UI[lang].docTitle;
+
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      var val = el.getAttribute("data-" + lang);
+      if (val !== null) el.innerHTML = val;
+    });
+
+    document.querySelectorAll("[data-en-html]").forEach(function (el) {
+      var val = el.getAttribute("data-" + lang + "-html");
+      if (val !== null) el.innerHTML = val;
+    });
+
+    document.querySelectorAll("[data-placeholder-en]").forEach(function (el) {
+      var val = el.getAttribute("data-placeholder-" + lang);
+      if (val !== null) el.setAttribute("placeholder", val);
+    });
+
+    document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    });
+
+    if (!IMGUR_CONFIGURED) {
+      document.querySelectorAll(".upload-status").forEach(function (el) {
+        if (!el.classList.contains("ok") && !el.classList.contains("error")) {
+          el.textContent = UI[lang].uploadNotConfigured;
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyLang(btn.getAttribute("data-lang"));
+    });
+  });
+
+  // ---- Photo uploads (Imgur, anonymous) ----
+  function uploadToImgur(file) {
+    var fd = new FormData();
+    fd.append("image", file);
+    return fetch("https://api.imgur.com/3/image", {
+      method: "POST",
+      headers: { Authorization: "Client-ID " + IMGUR_CLIENT_ID },
+      body: fd
+    }).then(function (r) {
+      if (!r.ok) throw new Error("Imgur upload failed");
+      return r.json();
+    }).then(function (json) {
+      return json.data.link;
+    });
+  }
+
+  function uploadAllPhotos() {
+    if (!IMGUR_CONFIGURED) return Promise.resolve();
+
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("input[type='file'].photo-input"));
+    var jobs = inputs.filter(function (input) {
+      return input.files && input.files.length > 0;
+    }).map(function (input) {
+      var statusEl = document.getElementById(input.id.replace("-file", "-status"));
+      var targetEl = document.getElementById(input.getAttribute("data-target"));
+      var files = Array.prototype.slice.call(input.files);
+
+      if (statusEl) {
+        statusEl.className = "upload-status";
+        statusEl.textContent = UI[currentLang].uploading;
+      }
+
+      return Promise.all(files.map(function (f) {
+        return uploadToImgur(f).catch(function () { return null; });
+      })).then(function (links) {
+        var okLinks = links.filter(Boolean);
+        if (targetEl) {
+          var existing = targetEl.value.trim();
+          var joined = okLinks.join(", ");
+          targetEl.value = existing ? (joined ? existing + ", " + joined : existing) : joined;
+        }
+        if (statusEl) {
+          if (okLinks.length === files.length) {
+            statusEl.className = "upload-status ok";
+            statusEl.textContent = UI[currentLang].uploadOk + " (" + okLinks.length + ")";
+          } else if (okLinks.length > 0) {
+            statusEl.className = "upload-status error";
+            statusEl.textContent = UI[currentLang].uploadOk + " " + okLinks.length + "/" + files.length + " — " + UI[currentLang].uploadFailed;
+          } else {
+            statusEl.className = "upload-status error";
+            statusEl.textContent = UI[currentLang].uploadFailed;
+          }
+        }
+      });
+    });
+
+    return Promise.all(jobs);
+  }
+
+  function collectAnswers() {
+    var t = UI[currentLang];
+    var sections = document.querySelectorAll("#onboarding-form fieldset.section");
+    var lines = [];
+    var filledCount = 0;
+
+    lines.push(t.bannerTitle);
+    lines.push(t.bannerSub);
+    lines.push(t.completedLabel + ": " + new Date().toLocaleDateString(t.dateLocale));
+    lines.push("");
+
+    sections.forEach(function (section) {
+      var num = section.getAttribute("data-num") || "";
+      var title = section.getAttribute("data-title-" + currentLang) || "";
+      var sectionLines = [];
+
+      section.querySelectorAll(".field").forEach(function (field) {
+        var labelEl = field.querySelector("label");
+        var inputEl = field.querySelector('input:not([type="file"]), textarea');
+        if (!labelEl || !inputEl) return;
+        var value = inputEl.value.trim();
+        if (!value) return;
+        filledCount++;
+        sectionLines.push(labelEl.textContent.trim() + ":");
+        value.split("\n").forEach(function (v) {
+          sectionLines.push("  " + v);
+        });
+        sectionLines.push("");
+      });
+
+      if (sectionLines.length > 0) {
+        lines.push("========================================");
+        lines.push(num + " — " + title.toUpperCase());
+        lines.push("========================================");
+        lines.push("");
+        lines = lines.concat(sectionLines);
+      }
+    });
+
+    return { text: lines.join("\n"), filledCount: filledCount };
+  }
+
+  function flashButton(btn, message) {
+    var original = btn.textContent;
+    btn.textContent = message;
+    btn.disabled = true;
+    setTimeout(function () {
+      btn.textContent = original;
+      btn.disabled = false;
+    }, 2200);
+  }
+
+  var downloadBtn = document.getElementById("btn-download");
+  var copyBtn = document.getElementById("btn-copy");
+  var submitBtn = document.getElementById("btn-submit");
+  var statusNote = document.getElementById("status-note");
+  var formEl = document.getElementById("onboarding-form");
+
+  function showStatus(message, kind) {
+    statusNote.textContent = message;
+    statusNote.className = "status-note" + (kind ? " " + kind : "");
+  }
+
+  formEl.addEventListener("submit", function (evt) {
+    evt.preventDefault();
+    var t = UI[currentLang];
+    var originalLabel = submitBtn.textContent;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = t.uploading;
+    showStatus("", "");
+
+    uploadAllPhotos().then(function () {
+      var result = collectAnswers();
+
+      if (result.filledCount === 0) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        showStatus(t.noAnswers, "error");
+        return;
+      }
+
+      if (!FORMSPREE_CONFIGURED) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        showStatus(t.setupNote, "error");
+        return;
+      }
+
+      var companyInput = document.getElementById("f-01-1");
+      var emailInput = document.getElementById("f-09-2");
+      document.getElementById("formspree-subject").value =
+        "bronyah onboarding — " + (companyInput && companyInput.value.trim() ? companyInput.value.trim() : "new submission");
+      document.getElementById("formspree-replyto").value = emailInput ? emailInput.value.trim() : "";
+      document.getElementById("formspree-summary").value = result.text;
+
+      submitBtn.textContent = t.sending;
+
+      fetch(formEl.action, {
+        method: "POST",
+        body: new FormData(formEl),
+        headers: { Accept: "application/json" }
+      }).then(function (response) {
+        if (response.ok) {
+          submitBtn.textContent = t.sent;
+          showStatus(t.sentNote, "ok");
+        } else {
+          throw new Error("Formspree responded with " + response.status);
+        }
+      }).catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        showStatus(t.sendFailedNote, "error");
+      });
+    });
+  });
+
+  downloadBtn.addEventListener("click", function () {
+    var t = UI[currentLang];
+    var result = collectAnswers();
+    if (result.filledCount === 0) {
+      flashButton(downloadBtn, t.noAnswers);
+      return;
+    }
+    var companyInput = document.getElementById("f-01-1");
+    var company = companyInput && companyInput.value.trim()
+      ? companyInput.value.trim().toLowerCase().replace(/[^a-z0-9āčēģīķļņšūž]+/gi, "-").replace(/^-+|-+$/g, "")
+      : "answers";
+    var blob = new Blob([result.text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "bronyah-onboarding-" + company + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    flashButton(downloadBtn, t.downloaded);
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var t = UI[currentLang];
+    var result = collectAnswers();
+    if (result.filledCount === 0) {
+      flashButton(copyBtn, t.noAnswers);
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(result.text).then(
+        function () { flashButton(copyBtn, t.copied); },
+        function () { fallbackCopy(result.text, t); }
+      );
+    } else {
+      fallbackCopy(result.text, t);
+    }
+  });
+
+  function fallbackCopy(text, t) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      flashButton(copyBtn, t.copied);
+    } catch (e) {
+      flashButton(copyBtn, t.copyFailed);
+    }
+    document.body.removeChild(ta);
+  }
+
+  applyLang("en");
+})();
+</script>
+
+</body>
+</html>
